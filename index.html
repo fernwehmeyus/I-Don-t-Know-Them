@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0c09">
 <title>Onu Tanımıyorum</title>
 <style>
 :root{--ink:#1d1a17;--paper:#d3c8a4;--red:#a82e26;--green:#4a8a40}
@@ -222,12 +223,37 @@ button:focus-visible,.paper:focus-visible{outline:3px solid #e8b64a}
 .dsr .stampx{position:absolute;right:8px;top:6px;color:#a31515;border:3px solid #a31515;padding:0 6px;font:bold 15px "Courier New";font-style:normal;transform:rotate(-8deg);opacity:.85}
 #rpd.pe{padding-bottom:46px;max-height:472px}#rpd.pe .rps{right:auto;left:22px;width:84px}
 #rpd.pe .endn{margin-left:96px}#rpd.pe .pic{margin:0 0 6px 14px}#rpd.pe .pic .pol{width:142px!important}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}
+#stage{left:0;top:0;transform-origin:0 0;border:0}
+#hud,#mon,#hint,#hintT,#p1,#p4,#p2{margin-left:var(--cx,0px)}
+#hintT{left:190px;top:389px;width:580px;text-align:center;font-size:12px;color:#c9bd9b;z-index:2;display:none}
+body.touch #hint{display:none}body.touch #hintT{display:block}
+#p3{left:auto;right:28px}#cmp{left:auto;right:22px}
+#rot{display:none;position:fixed;inset:0;z-index:99999;background:#0e0c09;color:#e9dfc0;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;font:20px Georgia,serif}
+#rot small{font-size:14px;color:#8f846c}
+.rotph{width:64px;height:112px;border:5px solid #e9dfc0;border-radius:12px;animation:rotp 2.2s ease-in-out infinite}
+@keyframes rotp{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+#mc,#rpd,.gal{touch-action:pan-y}
+body.touch #pause,body.touch #snd{height:calc(44px/var(--sc,1));min-height:32px;font-size:15px}
+body.touch #snd{left:124px;width:116px}
+body.touch #ctx button{width:210px;padding:16px 14px;font-size:17px}
+body.touch .mt{font-size:50px}body.touch .msub{margin:0 0 6px;font-size:15px}
+body.touch .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;width:540px}
+body.touch .mb{width:100%;padding:15px 4px;font-size:16px;line-height:1.1}
+body.touch .mb.go{grid-column:1/3;font-size:24px;padding:14px 0}
+body.touch .mb:nth-child(n){transform:none}
+body.touch #modal>div{zoom:1.15}body.touch #mc.book{max-height:410px;overflow:auto}body.touch .gal{max-height:330px}
+body.touch #rpd{font-size:15px}
 </style>
 </head>
 <body>
+<div id="rot"><div class="rotph"></div><p>Telefonu yatay çevir<br><small>Please rotate your phone to landscape</small></p></div>
 <div id="stage">
   <div id="wall" class="abs"></div>
-  <svg class="abs" style="left:0;top:0" width="960" height="398" fill="none" stroke="#17110a" opacity=".7"><path d="M0 14H960" stroke-width="16" stroke="#2c2519"/><path d="M0 8H960M0 21H960" stroke-width="2"/><path d="M830 22 l-14 40 l12 22 l-10 46 l8 30" stroke-width="2.5"/><path d="M816 62 l-18 6 M828 84 l16 8" stroke-width="1.5"/><path d="M60 22 q10 80 4 150" stroke="#3a2a15" stroke-width="5" opacity=".4"/><g transform="translate(0,-52)"><rect x="868" y="170" width="70" height="90" fill="#cbbf9a" stroke-width="3" transform="rotate(4 900 215)"/><path d="M880 195H925M880 210H920M880 225H928" stroke-width="2"/><path d="M866 168l8 8M936 258l-8-8" stroke="#c9b97a" stroke-width="7"/></g></svg>
+  <svg class="abs" style="left:0;top:0;width:100%;height:30px" viewBox="0 0 960 30" preserveAspectRatio="none" fill="none" stroke="#17110a" opacity=".7"><path d="M0 14H960" stroke-width="16" stroke="#2c2519"/><path d="M0 8H960M0 21H960" stroke-width="2"/></svg>
+  <svg class="abs" style="left:0;top:0" width="200" height="398" viewBox="0 0 200 398" fill="none" stroke="#17110a" opacity=".7"><path d="M60 22 q10 80 4 150" stroke="#3a2a15" stroke-width="5" opacity=".4"/></svg>
+  <svg class="abs" style="right:0;top:0" width="200" height="398" viewBox="760 0 200 398" fill="none" stroke="#17110a" opacity=".7"><path d="M830 22 l-14 40 l12 22 l-10 46 l8 30" stroke-width="2.5"/><path d="M816 62 l-18 6 M828 84 l16 8" stroke-width="1.5"/><g transform="translate(0,-52)"><rect x="868" y="170" width="70" height="90" fill="#cbbf9a" stroke-width="3" transform="rotate(4 900 215)"/><path d="M880 195H925M880 210H920M880 225H928" stroke-width="2"/><path d="M866 168l8 8M936 258l-8-8" stroke="#c9b97a" stroke-width="7"/></g></svg>
   <div id="desk" class="abs"></div>
   <button id="pause" class="abs">Pause</button><button id="snd" class="abs">Ses: Açık</button>
   <div id="hud" class="abs"></div>
@@ -243,6 +269,7 @@ button:focus-visible,.paper:focus-visible{outline:3px solid #e8b64a}
     <div id="blk" class="abs"></div>
     <div id="shw" class="abs"><div id="shut"><i class="hd"></i></div><i class="roll"></i></div>
   </div>
+  <div id="hintT" class="abs">Karaktere dokun: kimlik iste / soruştur</div>
   <div id="hint" class="abs">Karaktere sağ tıkla (telefonda basılı tut): kimlik iste / soruştur</div>
   <div id="red" class="abs btn" role="button" tabindex="0" aria-label="Reddet"></div>
   <div class="abs lbl" style="left:30px;top:286px">REDDET</div>
@@ -304,7 +331,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ======== DİL / LANGUAGE ========
 let lang="en";
 const EN=Object.fromEntries([
- ["Ses: Açık","Sound: On"],["Ses: Kapalı","Sound: Off"],["SES: AÇIK","SOUND: ON"],["SES: KAPALI","SOUND: OFF"],
+ ["Karaktere dokun: kimlik iste / soruştur","Tap the person: ask for ID / question them"],["Ses: Açık","Sound: On"],["Ses: Kapalı","Sound: Off"],["SES: AÇIK","SOUND: ON"],["SES: KAPALI","SOUND: OFF"],
  ["GİDECEĞİ DAİRE","DESTINATION APT"],["UZUN","TALL"],["ORTA","MEDIUM"],["KISA","SHORT"],
  ["Karaktere sağ tıkla (telefonda basılı tut): kimlik iste / soruştur","Right-click the person (long-press on phone): ask for ID / question them"],
  ["REDDET","REJECT"],["İÇERİ AL","LET IN"],["APARTMAN","BUILDING"],["DEFTERİ","LEDGER"],["SAKİN KAYITLARI","RESIDENT RECORDS"],["GİRİŞ TALEBİ","ENTRY REQUEST"],
@@ -382,7 +409,7 @@ const EN=Object.fromEntries([
  ["Yeni bir dönem başlıyor.","A new period begins."],["Bu gece içeri alınan:","People let in tonight:"],["TAKLİTÇİ","IMPOSTOR"],["Kapıda","At the door"],["Kimlikte","On the ID"],["(Ziyaretçi)","(Visitor)"],["(Sakin)","(Resident)"],["BULDUM","FOUND YOU"],["hiç","none"],["Ağzı insana ait değildi: çok geniş sırıtış, sayısız diş.","Its mouth wasn't human: a grin far too wide, countless teeth."],["Gözleri normalden çok daha aralıktı.","Its eyes were set far wider apart than normal."],["Kimlik ve defter kayıtlarıyla uyuşmuyordu.","It didn't match the ID and ledger records."],["Yönetim denetimi: terfi için yeterli değildin, görevine devam ediyorsun.","Management review: you weren't good enough for a promotion; you continue your duty."],
  // kurallar
  ["1. Kapıya gelen ya komşudur ya da misafir.","1. Whoever comes to the door is either a neighbor or a guest."],
- ["2. Sağ tıkla: kimlik iste, soruştur. Kimlikteki fotoğraf ve isim kişiyle uymalı.","2. Right-click: ask for ID, question them. The photo and name on the ID must match the person."],
+ ["2. Sağ tıkla (telefonda karaktere dokun): kimlik iste, soruştur. Kimlikteki fotoğraf ve isim kişiyle uymalı.","2. Right-click (tap the person on a phone): ask for ID, question them. The photo and name on the ID must match the person."],
  ["3. Komşular defterde yazar: saç, göz, gözlük, yüz özelliği, boy ve yapı uymalı. Duvardaki çizgiler boyu gösterir.","3. Neighbors are listed in the ledger: hair, eyes, glasses, facial feature, height and build must match. The lines on the wall show height."],
  ["4. Telefon: komşuysa kendi dairesini ara. Gerçek komşu kapıdadır, açan olursa kapıdaki sahtedir. Misafirse gideceği daireyi ara, ev sahibi bekliyorsa tamam.","4. Phone: if they're a neighbor, call their own apartment. The real neighbor is at the door, so if someone answers, the one at the door is fake. If they're a guest, call the apartment they're visiting; if the host is expecting them, that's fine."],
  ["5. Kapıdan ayrılmayan ısrarcı biri olursa sağdaki TUFA telsizine bas (gecede 2 hak). Süre dolarsa ısrarcı canavar içeri girer.","5. If a stubborn person won't leave the door, press the TUFA radio on the right (2 uses per night). If time runs out, a stubborn monster gets in."],
@@ -696,7 +723,7 @@ function ledger(){
   return `<table>${hdr}${R.map(row).join("")}</table>`;
 }
 $("p1").onclick=()=>show("<b class='bt'>APARTMAN DEFTERİ · SAKİN KAYITLARI</b>"+ledger(),null,"book");
-$("p3").onclick=()=>show("<b>KURALLAR</b><br>1. Kapıya gelen ya komşudur ya da misafir.<br>2. Sağ tıkla: kimlik iste, soruştur. Kimlikteki fotoğraf ve isim kişiyle uymalı.<br>3. Komşular defterde yazar: saç, göz, gözlük, yüz özelliği, boy ve yapı uymalı. Duvardaki çizgiler boyu gösterir.<br>4. Telefon: komşuysa kendi dairesini ara. Gerçek komşu kapıdadır, açan olursa kapıdaki sahtedir. Misafirse gideceği daireyi ara, ev sahibi bekliyorsa tamam.<br>5. Kapıdan ayrılmayan ısrarcı biri olursa sağdaki TUFA telsizine bas (gecede 2 hak). Süre dolarsa ısrarcı canavar içeri girer.<br>6. İçeri aldığın canavar gece sonunda seni öldürür.<br>7. Bazı canavarlar reddedilince saldırıp tehdit eder. Korkma, camı geçemezler.<br>8. Gerçek komşuyu ya da misafiri geri çevirirsen duvardaki şikayet puanı artar. Kötü geceler art arda gelirse puan daha hızlı artar; kusursuz bir gece puanı biraz düşürür. Puan 25\'e ulaşır ve en az 3 gece art arda şikayet gelirse apartman seni işten atar, tasfiye eder ya da halk seni yakalar. Tek bir kötü gece seni bitirmez.<br>9. Giriş talebi masana düşer: kimlikle, defterle ve ekrandaki tarihle karşılaştır. TUFA damgasının tarihi bugüne ait olmalı, kimliğin süresi dolmamış olmalı.<br>10. Her 10 gecede bir denetim var: en az 25 gerçek kişiyi içeri almış ve şikayet puanını düşük tutmuşsan TERFİ alırsın; hiç haksız ret yapmamış ve TUFA ile bir canavar yakalamışsan TUFA\'ya katılırsın. Yetmezse sadece terfi alamazsın, kaybetmezsin.<br>11. İçeri aldığın gerçek kişi içeride kalır, gece boyunca bir daha kapıya gelmez; defterde “içeride” yazar. Kapıdaki kişi içerideyse sahtedir.<br>12. Bazen biri reddedilince geri gelir ve “bu sefer beni alacak mısın?” der. Gerçek insansa donabilir, canavarsa seninle oynar.");
+$("p3").onclick=()=>show("<b>KURALLAR</b><br>1. Kapıya gelen ya komşudur ya da misafir.<br>2. Sağ tıkla (telefonda karaktere dokun): kimlik iste, soruştur. Kimlikteki fotoğraf ve isim kişiyle uymalı.<br>3. Komşular defterde yazar: saç, göz, gözlük, yüz özelliği, boy ve yapı uymalı. Duvardaki çizgiler boyu gösterir.<br>4. Telefon: komşuysa kendi dairesini ara. Gerçek komşu kapıdadır, açan olursa kapıdaki sahtedir. Misafirse gideceği daireyi ara, ev sahibi bekliyorsa tamam.<br>5. Kapıdan ayrılmayan ısrarcı biri olursa sağdaki TUFA telsizine bas (gecede 2 hak). Süre dolarsa ısrarcı canavar içeri girer.<br>6. İçeri aldığın canavar gece sonunda seni öldürür.<br>7. Bazı canavarlar reddedilince saldırıp tehdit eder. Korkma, camı geçemezler.<br>8. Gerçek komşuyu ya da misafiri geri çevirirsen duvardaki şikayet puanı artar. Kötü geceler art arda gelirse puan daha hızlı artar; kusursuz bir gece puanı biraz düşürür. Puan 25\'e ulaşır ve en az 3 gece art arda şikayet gelirse apartman seni işten atar, tasfiye eder ya da halk seni yakalar. Tek bir kötü gece seni bitirmez.<br>9. Giriş talebi masana düşer: kimlikle, defterle ve ekrandaki tarihle karşılaştır. TUFA damgasının tarihi bugüne ait olmalı, kimliğin süresi dolmamış olmalı.<br>10. Her 10 gecede bir denetim var: en az 25 gerçek kişiyi içeri almış ve şikayet puanını düşük tutmuşsan TERFİ alırsın; hiç haksız ret yapmamış ve TUFA ile bir canavar yakalamışsan TUFA\'ya katılırsın. Yetmezse sadece terfi alamazsın, kaybetmezsin.<br>11. İçeri aldığın gerçek kişi içeride kalır, gece boyunca bir daha kapıya gelmez; defterde “içeride” yazar. Kapıdaki kişi içerideyse sahtedir.<br>12. Bazen biri reddedilince geri gelir ve “bu sefer beni alacak mısın?” der. Gerçek insansa donabilir, canavarsa seninle oynar.");
 const cap=t=>$("cap").innerHTML=t;
 function idCard(){const b=cur.base,e=cur.idexp||b.exp;return `<div style="display:flex;gap:7px"><div class="ph">${face({...b,flaw:null},true)}</div><div style="font-size:11.5px;line-height:15px">${cur.guest?"ZİYARETÇİ":"SAKİN"}<br>${cur.idn}<br>${b.no}<br>Boy: ${b.ht}<br>Geç.: ${pad2(e.m)}/${e.y}</div></div><div class="mtf">${TE}</div>`}
 let tok=0;
@@ -981,7 +1008,7 @@ press($("green"),()=>decide(true));press($("red"),()=>decide(false));
 function openCtx(cx,cy){
   if(busy||paused)return;
   const r=$("stage").getBoundingClientRect();
-  const c=$("ctx");c.style.left=Math.min(800,(cx-r.left)/sc)+"px";c.style.top=Math.min(470,(cy-r.top)/sc)+"px";c.style.display="block";
+  const c=$("ctx");c.style.left=Math.min(stageW-200,(cx-r.left)/sc)+"px";c.style.top=Math.min(410,(cy-r.top)/sc)+"px";c.style.display="block";
 }
 $("scr").oncontextmenu=e=>{e.preventDefault();openCtx(e.clientX,e.clientY)};
 $("scr").ontouchstart=e=>{const t=e.touches[0];lt=setTimeout(()=>openCtx(t.clientX,t.clientY),500)};
@@ -1025,8 +1052,20 @@ $("phone").onclick=()=>{
 $("pause").onclick=()=>{if(paused||stub)return;paused=true;show("<b>DURAKLATILDI</b><br>Devam etmek için tıkla.<br><button id='trestart' class='mb' style='width:190px;font-size:16px;margin-top:8px'>YENİDEN BAŞLAT</button><br><button id='tomenu' class='mb' style='width:190px;font-size:16px;margin-top:8px'>ANA MENÜ</button>",()=>paused=false);
   $("trestart").onclick=e=>{e.stopPropagation();mcb=null;$("modal").style.display="none";paused=false;start()};
   $("tomenu").onclick=e=>{e.stopPropagation();mcb=null;$("modal").style.display="none";goMenu()}};
-function fit(){sc=Math.min(innerWidth/968,innerHeight/548);$("stage").style.transform=`translate(-50%,-50%) scale(${sc})`}
-addEventListener("resize",fit);fit();
+let stageW=960;
+function fit(){
+  const vv=window.visualViewport,vw=Math.round((vv&&vv.width)||innerWidth),vh=Math.round((vv&&vv.height)||innerHeight);
+  const W=Math.round(Math.min(Math.max(960,540*vw/vh),1340));
+  stageW=W;const st=$("stage");st.style.width=W+"px";st.style.height="540px";
+  sc=Math.min(vw/W,vh/540);
+  const r=document.documentElement.style;r.setProperty("--cx",((W-960)/2)+"px");r.setProperty("--sc",sc);
+  st.style.transform=`translate(${(vw-W*sc)/2}px,${(vh-540*sc)/2}px) scale(${sc})`;
+  document.body.classList.toggle("touch",matchMedia("(pointer:coarse)").matches);
+}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>{setTimeout(fit,150);setTimeout(fit,500)});if(window.visualViewport)visualViewport.addEventListener("resize",fit);fit();
+document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch"||document.fullscreenElement)return;const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(rq)Promise.resolve(rq.call(d)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape")).catch(()=>{})},{once:true});
+{const mq=matchMedia("(orientation:portrait)");const f=e=>{if(e.matches&&matchMedia("(pointer:coarse)").matches&&!paused&&$("menu").style.display==="none")$("pause").click()};mq.addEventListener?mq.addEventListener("change",f):mq.addListener(f)}
+$("scr").addEventListener("click",e=>{if(matchMedia("(pointer:coarse)").matches){e.stopPropagation();openCtx(e.clientX,e.clientY)}});
 function start(){admTonight=0;scareCd=4;night=1;idx=0;monsters=[];inside.clear();periodC=0;periodT=0;wan={human:Math.random()<.5,person:null,host:null,count:0,in:6+Math.floor(Math.random()*3),done:false,order:[0,1,2].sort(()=>Math.random()-.5)};paused=false;tufaLeft=2;grudge=0;streak=0;badTonight=false;wrongTotal=0;admitted=0;st={seen:0,adm:0,rej:0};updateTally();leds();next()}
 setLang(lang);window.__MISS=MISS;
 </script>
